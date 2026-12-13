@@ -1,0 +1,7 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/canada/ontario/ontario-latest.osm.pbf",
+  "gtfs": [],
+  "osm_more": [
+    "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf"
+  ]
+}

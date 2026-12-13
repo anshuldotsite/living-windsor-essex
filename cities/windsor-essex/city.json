@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "windsor-essex",
+  "name": "Windsor-Essex",
+  "title": "Living Windsor-Essex",
+  "region": "Windsor-Essex",
+  "description": "A miniature Windsor-Essex that runs on the real city's data.",
+  "tz": "America/Toronto",
+  "center": { "lat": 42.3, "lon": -83 },
+  "bounds": { "south": 41.67, "west": -83.16, "north": 42.40, "east": -82.42 },
+  "air": { "lat": 42.28, "lon": -82.96, "nm": 40 },
+  "airport": {
+    "icao": "CYQG",
+    "iata": "YQG",
+    "name": "Windsor",
+    "lat": 42.2756,
+    "lon": -82.9556,
+    "groundM": 190,
+    "geoidM": 0,
+    "runways": [
+      ["07", 42.27330017089844, -82.97059631347656, "25", 42.2849006652832, -82.94120025634766],
+      ["12", 42.27330017089844, -82.97059631347656, "30", 42.2672004699707, -82.95330047607422]
+    ]
+  },
+  "view": {
+    "open": { "x": 0, "z": 600, "dist": 5200, "az": 20, "tilt": 30 },
+    "openPhone": { "x": 0, "z": 600, "dist": 6800, "az": 20, "tilt": 32 }
+  },
+  "places": [
+    [
+      "Centre",
+      { "x": 0, "z": 0, "dist": 4500, "az": 20, "tilt": 36 }
+    ],
+    [
+      "Whole city",
+      { "x": 0, "z": 0, "dist": 80000, "az": 0, "tilt": 50 }
+    ]
+  ],
+  "text": {
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+  }
+}
