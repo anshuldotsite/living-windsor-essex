@@ -3,5 +3,12 @@
   "gtfs": [],
   "osm_more": [
     "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf"
+  ],
+  "fresh": [
+    "Detroit River",
+    "River",
+    "Creek",
+    "Canal",
+    "Channel"
   ]
 }
