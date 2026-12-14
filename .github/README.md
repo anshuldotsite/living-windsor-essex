@@ -52,6 +52,19 @@ Most sources need no key. One free key adds more: put `ONTARIO_511_KEY=` in `.en
 To put it online, follow [docs/DEPLOY.md](../docs/DEPLOY.md): one small server with Docker, and Cloudflare in front.
 `tools/pack-city.sh` packs the built map for `deploy/push.sh` to send.
 
+### On Coolify
+
+The built map is published as a release (the file and tag named in `cities/windsor-essex/tiles.env`), and the
+image downloads it while building. In Coolify, add a public repository resource for this repo, branch `main`:
+
+- Build pack **Dockerfile**, port **8787**, and your domain.
+- Variables: `CITY=windsor-essex` and `FETCH_CITY=1` (tick "build variable" on both), `TRUST_PROXY=proxy`,
+  `PUBLIC_URL=https://your.domain`, and `ONTARIO_511_KEY` if you have one.
+- Persistent storage at `/app/data`, so history survives a redeploy.
+
+After a new `yarn bake`, run `tools/pack-city.sh`, attach the new file to a release with a matching tag
+(`city-<hash>`), update `CITY_URL` in `tiles.env`, and push.
+
 ## How it fits together
 
 Everything about Windsor-Essex is in [cities/windsor-essex/](../cities/windsor-essex): the city's settings, the feeds (one small file each in
