@@ -24,8 +24,8 @@
     ]
   },
   "view": {
-    "open": { "x": 0, "z": 600, "dist": 5200, "az": 20, "tilt": 30 },
-    "openPhone": { "x": 0, "z": 600, "dist": 6800, "az": 20, "tilt": 32 }
+    "open": { "x": -3700, "z": -1500, "dist": 5200, "az": 20, "tilt": 30 },
+    "openPhone": { "x": -3700, "z": -1500, "dist": 6800, "az": 20, "tilt": 32 }
   },
   "places": [
     [
