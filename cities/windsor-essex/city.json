@@ -4,7 +4,7 @@
   "name": "Windsor-Essex",
   "title": "Living Windsor-Essex",
   "region": "Windsor-Essex",
-  "description": "A miniature Windsor-Essex that runs on the real city's data.",
+  "description": "A living model of Windsor and Essex County, from the Detroit River to Point Pelee, run on real data.",
   "tz": "America/Toronto",
   "units": "metric",
   "center": { "lat": 42.3, "lon": -83 },
@@ -37,6 +37,8 @@
       { "x": 0, "z": 0, "dist": 80000, "az": 0, "tilt": 50 }
     ]
   ],
+  "repo": "https://github.com/anshuldotsite/living-windsor-essex",
+  "by": { "name": "Anshul Karande", "url": "https://www.anshul.site" },
   "text": {
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   }
