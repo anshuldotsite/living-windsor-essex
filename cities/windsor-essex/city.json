@@ -46,6 +46,7 @@
   "text": {
     "picture": "The Ambassador Bridge and the Windsor riverfront as a 3D miniature at dusk",
     "layers": { "speed": "Road speeds & border waits", "commuter": "VIA Rail", "buoys": "River & creek levels", "air-sensors": "Air quality & sensors" },
+    "credits": ["Map: © ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"], " and Overture Maps Foundation. Contains information licensed under the ", ["Open Government Licence – The Corporation of the City of Windsor", "https://opendata.citywindsor.ca/Documents/OpenDataTermsofUse.pdf"], " (Transit Windsor), the ", ["Open Government Licence – Ontario", "https://www.ontario.ca/page/open-government-licence-ontario"], " (", ["Ontario 511", "https://511on.ca"], ", provided as is) and the ", ["Open Government Licence – Canada", "https://open.canada.ca/en/open-government-licence-canada"], " (CBSA border waits, VIA Rail schedules). Also: Environment and Climate Change Canada, U.S. CBP, NOAA, Open Waters AIS, ", ["adsb.fi", "https://adsb.fi/"], " and ", ["adsb.lol", "https://adsb.lol/"], " (ODbL), ", ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0), ", ["iNaturalist", "https://www.inaturalist.org/"], ", CelesTrak, USGS, NASA JPL and Tourism Windsor Essex Pelee Island. "],
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   }
 }
