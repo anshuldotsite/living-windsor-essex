@@ -190,5 +190,53 @@
   },
   "limitations": "Public forecast regions only, no marine warnings for Lake Erie.",
   "adapter": "cities/windsor-essex/adapters/env/alerts.ts"
+ },
+ {
+  "provider": "Ontario Ministry of Transportation (Ontario 511)",
+  "category": "roads",
+  "docs": "https://511on.ca/developers/doc",
+  "auth": "free developer key (ONTARIO_511_KEY)",
+  "pricing": "free",
+  "rateLimit": "10 calls a minute",
+  "observedLatency": null,
+  "license": "Ontario 511 developer terms: not read yet; read before going public",
+  "status": "integrated",
+  "class": "live",
+  "id": "on511",
+  "name": "Highway construction, closures and collisions",
+  "endpoint": "https://511on.ca/api/v2/get/event",
+  "dataType": "JSON, events with start and planned end",
+  "coverage": "Provincial highways in Windsor-Essex (401, 3, E.C. Row is the city's and not included)",
+  "updateFrequency": "as reported; polled every 5 min",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 214 events in Ontario, 4 in the county (401 construction at Gracey Sideroad)"
+  },
+  "limitations": "MTO highways only; city and county road works are not in it. Many entries repeat one work zone lane by lane.",
+  "adapter": "cities/windsor-essex/adapters/roads/ontario511.ts"
+ },
+ {
+  "provider": "Ontario Ministry of Transportation (Ontario 511)",
+  "category": "roads",
+  "docs": "https://511on.ca/developers/doc",
+  "auth": "free developer key (ONTARIO_511_KEY)",
+  "pricing": "free",
+  "rateLimit": "10 calls a minute",
+  "observedLatency": null,
+  "license": "Ontario 511 developer terms: not read yet; read before going public",
+  "status": "integrated",
+  "class": "live",
+  "id": "on511-cameras",
+  "name": "Ontario 511 traffic cameras",
+  "endpoint": "https://511on.ca/api/v2/get/cameras",
+  "dataType": "JSON camera list; JPEG stills",
+  "coverage": "59 cameras in the county: 401, Highway 3, the Gordie Howe approaches",
+  "updateFrequency": "stills every few minutes; list polled every 6 h",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 977 cameras in Ontario, 59 in the county; stills are public JPEGs"
+  },
+  "limitations": "Some cameras have no enabled view at times.",
+  "adapter": "cities/windsor-essex/adapters/roads/ontario511.ts"
  }
 ]
