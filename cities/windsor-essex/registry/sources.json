@@ -238,5 +238,29 @@
   },
   "limitations": "Some cameras have no enabled view at times.",
   "adapter": "cities/windsor-essex/adapters/roads/ontario511.ts"
+ },
+ {
+  "id": "tourism-events",
+  "name": "What's on in Windsor-Essex",
+  "provider": "Tourism Windsor Essex Pelee Island",
+  "category": "culture",
+  "class": "scheduled",
+  "docs": "https://docs.theeventscalendar.com/apis/rest-api/",
+  "endpoint": "https://www.visitwindsoressex.com/wp-json/tribe/events/v1/events",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "robots.txt asks for 10 s between requests; polled every 3 h, up to 4 pages",
+  "dataType": "JSON (The Events Calendar REST API)",
+  "coverage": "County-wide events: Caesars Colosseum, WFCU Centre, Capitol Theatre, festivals, markets",
+  "updateFrequency": "as listed; polled every 3 h",
+  "observedLatency": null,
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 258 upcoming events in 6 pages; venues by name and address, no coordinates"
+  },
+  "license": "Website content; terms not read yet, read before going public. Titles, times and links only; descriptions are not copied.",
+  "limitations": "Pins only for venues in the adapter's table (positions from OpenStreetMap); other venues are listed by name. Only what the tourism office lists.",
+  "status": "integrated",
+  "adapter": "cities/windsor-essex/adapters/culture/events.ts"
  }
 ]
