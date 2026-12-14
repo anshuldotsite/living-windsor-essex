@@ -44,6 +44,7 @@
   "repo": "https://github.com/anshuldotsite/living-windsor-essex",
   "by": { "name": "Anshul Karande", "url": "https://www.anshul.site" },
   "text": {
+    "layers": { "speed": "Road speeds & border waits" },
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   }
 }
