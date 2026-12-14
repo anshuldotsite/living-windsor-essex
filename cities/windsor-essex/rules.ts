@@ -37,6 +37,18 @@ export const RULES: Rule[] = [
     const gust = (w?.gustMps ?? 0) > 13;
     c.emit({ id: 'river', kind: 'harbor', text: `The Detroit River is ${rate > 0 ? 'rising' : 'falling'} ${Math.round(Math.abs(rate) * 100)} cm an hour at Fort Wayne${gust ? `, with gusts to ${Math.round(w.gustMps * 3.6)} km/h` : ''}.`, certainty: gust ? 'correlation' : 'observed', lat: g.lat, lon: g.lon, weight: Math.min(0.85, 0.45 + Math.abs(rate) * 3), evidence: [g], sources: gust ? ['weather-now'] : [] });
   } },
+  { id: 'creeks', run(c) {
+    // a creek rising fast is the flood signal; with a warning in force the two are side by side, not cause and effect
+    const warn = c.events('weather-alert').filter((e) => e.source === 'ec-alerts' && (!e.end || e.end > c.now))[0];
+    for (const g of c.entities('gauge').filter((e) => e.source === 'creeks-ec' && c.now - e.t < 4 * H)) {
+      const rate = reading(g, 'Change'); if (rate == null || rate < 0.15) continue;
+      c.emit({ id: 'creek:' + g.id, kind: 'harbor', text: `${g.label} is rising ${Math.round(rate * 100)} cm an hour${warn ? `, during a ${warn.props.event}` : ''}.`, certainty: warn ? 'correlation' : 'observed', lat: g.lat, lon: g.lon, weight: Math.min(0.9, 0.5 + rate), evidence: warn ? [g, warn] : [g] });
+    }
+  } },
+  { id: 'air', run(c) {
+    const bad = c.entities('sensor').filter((e) => e.source === 'aqhi-ec' && Number(e.props.aqhi) >= 7 && c.now - e.t < 3 * H).sort((a, b) => Number(b.props.aqhi) - Number(a.props.aqhi));
+    if (bad.length) c.emit({ id: 'aqhi', kind: 'weather', text: `Air quality is ${bad[0].props.risk} risk in ${bad.map((e) => e.label.replace(/^Air quality, /, '')).join(' and ')}: AQHI ${bad[0].props.aqhi}.`, certainty: 'observed', lat: bad[0].lat, lon: bad[0].lon, weight: Number(bad[0].props.aqhi) > 10 ? 0.9 : 0.7, evidence: bad });
+  } },
   { id: 'via', run(c) {
     const s = c.entities('station').find((e) => e.id === 'via-rail:WDON'); if (!s) return;
     for (const [k, way] of [['arrive', 'from Toronto is due in Windsor'], ['leave', 'to Toronto is due out of Windsor']] as const) {
