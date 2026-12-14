@@ -38,6 +38,24 @@ function bus(l: number, artic: boolean, tint: number) {
   for (const [z, L] of seg) { b.box(0, 0.25, z, 2.45, 0.75, L * 0.98, dark); b.box(0, 0.7, z, 2.55, 2.25, L, white, { tint: 0 }); b.box(0, 0.75, z, 2.6, 0.62, L * 1.002, '#ffffff', { tint }); b.box(0, 1.55, z, 2.6, 0.95, L * 0.96, glass, { glow: 1 }); b.box(0, 2.95, z, 2.4, 0.22, L * 0.94, '#ffffff', { tint: tint * 0.8, tx: 0.15 }); b.box(0, 3.15, z + L * 0.12, 1.5, 0.28, L * 0.2, '#8a8d8f'); }
   b.box(0, 1.35, -l / 2 - 0.03, 2.3, 1.35, 0.08, glass); b.box(0, 2.6, -l / 2 - 0.05, 1.7, 0.28, 0.08, '#f5a623', { glow: 1 }); for (const s of [-0.9, 0.9]) b.box(s, 0.75, -l / 2 - 0.05, 0.35, 0.25, 0.1, '#fff', { glow: 2 }).box(s, 0.9, l / 2 + 0.05, 0.3, 0.35, 0.1, '#a00', { glow: 3 }); return b;
 }
+/** Street cars, forward -Z. Body takes the instance colour; glass stays dark so cars don't glow like buses at night. */
+function car(L: number, W: number, H: number, kind: 'sedan' | 'suv' | 'pickup' | 'van') {
+  const b = new B(), body = '#ffffff', y0 = 0.3, belt = kind === 'van' ? H * 0.55 : kind === 'sedan' ? 0.82 : 1.02, cab = kind === 'pickup' ? L * 0.36 : kind === 'van' ? L * 0.78 : L * 0.55, cz = kind === 'pickup' ? -L * 0.12 : kind === 'van' ? L * 0.06 : L * 0.04;
+  for (const z of [-L * 0.32, L * 0.32]) b.box(0, 0, z, W * 0.96, 0.62, 0.66, '#1b1c1e');
+  b.box(0, y0, 0, W, belt - y0, L, body, { tint: 1, tz: 0.12 });
+  b.box(0, belt, cz, W * 0.9, H - belt - 0.06, cab, glass, { tx: W * 0.08, tz: kind === 'van' ? 0.25 : cab * 0.16, dz: kind === 'sedan' ? 0.1 : 0 });
+  b.box(0, H - 0.06, cz, W * 0.74, 0.06, cab * (kind === 'van' ? 0.9 : 0.6), body, { tint: 1 });
+  if (kind === 'pickup') b.box(0, belt, L * 0.3, W, 0.12, L * 0.38, '#2a2b2d');
+  for (const s of [-1, 1]) b.box(s * W * 0.34, belt - 0.22, -L / 2 - 0.04, 0.32, 0.14, 0.08, '#fff', { glow: 2 }).box(s * W * 0.36, belt - 0.2, L / 2 + 0.04, 0.3, 0.16, 0.08, '#a00', { glow: 3 });
+  return b;
+}
+function truck(L: number) {
+  const b = new B(), W = 2.5; for (const z of [-L * 0.36, L * 0.18, L * 0.36]) b.box(0, 0, z, W * 0.95, 0.9, 1, '#1b1c1e');
+  b.box(0, 0.45, -L / 2 + 1.1, W, 1.6, 2.2, '#ffffff', { tint: 1 }).box(0, 2.05, -L / 2 + 1.2, W * 0.94, 0.9, 1.9, glass, { tz: 0.2, dz: 0.15 });
+  b.box(0, 0.55, L * 0.12, W, 3.1, L * 0.74, '#e9e9e6');
+  for (const s of [-1, 1]) b.box(s * 0.9, 0.8, -L / 2 - 0.04, 0.3, 0.2, 0.08, '#fff', { glow: 2 }).box(s * 1.05, 0.9, L / 2 + 0.04, 0.25, 0.3, 0.08, '#a00', { glow: 3 });
+  return b;
+}
 function airliner(L: number, span: number, r: number, engines: number, o: { tProp?: boolean; tTail?: boolean; hump?: boolean } = {}) {
   const b = new B(), y = r + 1.2; b.tube(0, [[-L / 2, r * 0.08, y - r * 0.18], [-L * 0.47, r * 0.55, y - r * 0.08], [-L * 0.42, r * 0.88, y], [-L * 0.36, r, y], [L * 0.22, r, y], [L * 0.38, r * 0.62, y + r * 0.25], [L / 2, r * 0.12, y + r * 0.55]], 10, (i, j) => (i === 1 && (j === 0 || j === 9) ? glass : j >= 4 && j <= 5 ? '#c9cdd0' : white), { tint: (i) => (i >= 5 ? 0.9 : 0), glow: (i, j) => ((j === 2 || j === 7) && i >= 2 && i <= 4 ? 1 : 0) });
   const rc = L * 0.17, tc = rc * 0.3, sw = span * 0.23, z0 = -L * 0.1; for (const s of [-1, 1]) { b.flat(s > 0 ? [[0, y - r * 0.5, z0], [0, y - r * 0.5, z0 + rc], [s * span / 2, y + r * 0.15, z0 + sw + tc], [s * span / 2, y + r * 0.15, z0 + sw]] : [[0, y - r * 0.5, z0], [s * span / 2, y + r * 0.15, z0 + sw], [s * span / 2, y + r * 0.15, z0 + sw + tc], [0, y - r * 0.5, z0 + rc]], r * 0.14, '#cdd1d4'); b.box(s * span / 2, y + r * 0.1, z0 + sw + tc * 0.4, 0.5, 0.5, 0.8, '#fff', { glow: s < 0 ? 4 : 5 });
@@ -61,6 +79,7 @@ function ga() { const b = new B(); b.tube(0, [[-4, 0.25, 1.4], [-3.6, 0.6, 1.5],
 export const MODELS: Record<string, { geo: THREE.BufferGeometry; len: number }> = Object.fromEntries(Object.entries({
   subway: [railcar(20, 3, 3.7, '#c9cccd', 'stripe'), 20], trolley: [railcar(21, 2.65, 3.6, '#ffffff', 'full', '#dfe0dc'), 21], coach: [railcar(25.5, 3.1, 4.7, '#b4b8ba', 'stripe'), 25.5],
   loco: [(() => { const b = new B(); b.box(0, 0.4, 0, 2.7, 1, 17.5, dark); b.box(0, 1.3, 0.8, 3.05, 3.1, 16, '#b9b6c2', { tint: 0.55 }); b.box(0, 1.3, -8.2, 3.05, 2.4, 2.4, '#80276C', { tint: 0.6, tz: 0.5, dz: 0.5 }); b.box(0, 3, -7.2, 2.8, 0.9, 1.2, glass); b.box(0, 4.4, 2, 1.8, 0.4, 8, '#6f6f73'); for (const s of [-0.9, 0.9]) b.box(s, 1.6, -9.4, 0.4, 0.3, 0.2, '#fff', { glow: 2 }); return b; })(), 18.5],
+  sedan: [car(4.7, 1.84, 1.45, 'sedan'), 4.7], suv: [car(4.8, 1.95, 1.75, 'suv'), 4.8], pickup: [car(5.7, 2.0, 1.9, 'pickup'), 5.7], van: [car(5.2, 2.0, 2.2, 'van'), 5.2], truck: [truck(9), 9],
   bus: [bus(12.2, false, 1), 12.2], artic: [bus(18.3, true, 1), 18.3], shuttle: [bus(8, false, 0.9), 8], ferry: [ferry(), 30],
   narrow: [airliner(39, 35, 1.95, 2), 39], wide: [airliner(64, 60, 3, 2), 64], quad: [airliner(71, 66, 3.1, 4, { hump: true }), 71], regional: [airliner(32, 27, 1.4, 2, { tTail: true }), 32], prop: [airliner(22, 27, 1.2, 2, { tProp: true }), 22], bizjet: [airliner(20, 19, 1.05, 2, { tTail: true }), 20], ga: [ga(), 9], heli: [heli(), 13],
   container: [container(), 100], tanker: [tanker(), 100], cruise: [cruise(), 100], tug: [tug(), 28], sail: [sail(), 14], boat: [boat(), 20], fishing: [fishing(), 24],
