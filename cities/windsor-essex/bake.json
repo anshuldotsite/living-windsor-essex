@@ -17,5 +17,45 @@
     "Windsor",
     "LaSalle",
     "Tecumseh"
+  ],
+  "decks": [
+    {
+      "name": "^Ambassador",
+      "a": [
+        42.30989,
+        -83.07272
+      ],
+      "b": [
+        42.31446,
+        -83.07568
+      ],
+      "h": 46,
+      "ramp": 600
+    },
+    {
+      "name": "^Gordie Howe",
+      "a": [
+        42.285,
+        -83.09409
+      ],
+      "b": [
+        42.29015,
+        -83.10172
+      ],
+      "h": 42,
+      "ramp": 900
+    }
+  ],
+  "landmarks": [
+    [
+      "^Ambassador Bridge$",
+      "structure",
+      0
+    ],
+    [
+      "^Gordie Howe International Bridge$",
+      "structure",
+      9
+    ]
   ]
 }

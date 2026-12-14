@@ -31,6 +31,7 @@ fi
 
 # The lakes and the Detroit River: from Overture, since the cut breaks OpenStreetMap's (see add_lakes.py).
 [ -s "$G/osm/layers.pkl" ] || "$V/bin/python" tools/bake/osm_extract.py "$G/osm/region.osm.pbf" "$G/osm/layers.pkl"
+"$V/bin/python" "$C/bridges.py" "$G/overture/building.parquet"
 "$V/bin/python" "$C/add_lakes.py" "$G/overture/water.parquet" "$G/osm/layers.pkl"
 
 exec sh tools/bake/world.sh
