@@ -30,6 +30,9 @@ export function nextAtWindsor(all: Record<string, Train>, now: number, leaving: 
   return out.sort((a, b) => a[1] - b[1]);
 }
 
+/** VIA's Toronto - Windsor route, the line baked by via_line.py: trains that carry it run on the track */
+const ROUTE = '119-618';
+
 export default defineAdapter({
   id: 'via-rail',
   intervalMs: 60e3,
@@ -44,7 +47,7 @@ export default defineAdapter({
       out.push({
         id: `via-rail:${number(k)}`, kind: 'amtrak', source: 'via-rail', basis: 'observed', label: `VIA ${number(k)}`,
         lat: tr.lat, lon: tr.lng, heading: tr.direction, speed: tr.speed != null ? tr.speed * KMH : undefined, t, expires: now + 5 * 60e3,
-        props: { to: title(tr.to), stop: next ? `${next.station}, ${hm(Date.parse(next.estimated!))} (${late(next.diffMin)})` : undefined, status: 'IN_TRANSIT_TO', train: number(k), agency: 'VIA Rail', url: `https://reservia.viarail.ca/tsi/GetTrainStatus.aspx?l=en&TsiCCode=VIA&TsiTrainNumber=${number(k)}` },
+        props: { to: title(tr.to), stop: next ? `${next.station}, ${hm(Date.parse(next.estimated!))} (${late(next.diffMin)})` : undefined, status: 'IN_TRANSIT_TO', train: number(k), agency: 'VIA Rail', route: ROUTE, url: `https://reservia.viarail.ca/tsi/GetTrainStatus.aspx?l=en&TsiCCode=VIA&TsiTrainNumber=${number(k)}` },
       });
     }
     const dep = nextAtWindsor(all, now, true)[0], arr = nextAtWindsor(all, now, false)[0];
