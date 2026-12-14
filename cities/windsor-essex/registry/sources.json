@@ -22,5 +22,29 @@
   },
   "limitations": "The feed is served by the city's vendor host, mapstrat.com.",
   "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+ },
+ {
+  "id": "border-cbsa",
+  "name": "Border wait times into Canada",
+  "provider": "Canada Border Services Agency",
+  "category": "roads",
+  "docs": "https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html",
+  "endpoint": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+  "dataType": "CSV, separated by ;;",
+  "coverage": "Detroit–Windsor Tunnel, Ambassador Bridge and Gordie Howe Bridge",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 5 min",
+  "updateFrequency": "about hourly",
+  "observedLatency": null,
+  "license": "Government of Canada website terms (not read in this test; read them before going public)",
+  "class": "near-real-time",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; all three Windsor crossings listed, updated 19:15 and 20:15 EST"
+  },
+  "limitations": "Canada-bound only: CBSA leaves the U.S.-bound columns empty. Times are estimates posted by officers.",
+  "adapter": "cities/windsor-essex/adapters/roads/border.ts"
  }
 ]
