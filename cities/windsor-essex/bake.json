@@ -1,6 +1,8 @@
 {
   "osm": "https://download.geofabrik.de/north-america/canada/ontario/ontario-latest.osm.pbf",
-  "gtfs": [],
+  "gtfs": [
+    "https://windsor.mapstrat.com/current/google_transit.zip"
+  ],
   "osm_more": [
     "https://download.geofabrik.de/north-america/us/michigan-latest.osm.pbf"
   ],

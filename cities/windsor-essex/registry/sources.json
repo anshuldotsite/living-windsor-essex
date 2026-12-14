@@ -1,0 +1,26 @@
+[
+ {
+  "id": "transit-windsor",
+  "name": "Transit Windsor buses",
+  "provider": "Transit Windsor",
+  "category": "transit",
+  "docs": "https://www.citywindsor.ca/residents/transitwindsor",
+  "endpoint": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+  "dataType": "GTFS-realtime vehicle positions",
+  "coverage": "Windsor, LaSalle, Tecumseh and the Tunnel Bus to downtown Detroit",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 15 s",
+  "updateFrequency": "seconds",
+  "observedLatency": null,
+  "license": "City of Windsor open data terms (not read in this test; read them before going public)",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200, 844 bytes of protobuf on a Sunday evening; static GTFS zip HTTP 200, 3.9 MB"
+  },
+  "limitations": "The feed is served by the city's vendor host, mapstrat.com.",
+  "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+ }
+]

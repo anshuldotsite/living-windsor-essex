@@ -23,6 +23,9 @@
       ["12", 42.27330017089844, -82.97059631347656, "30", 42.2672004699707, -82.95330047607422]
     ]
   },
+  "transit": [
+    { "id": "windsor", "name": "Transit Windsor", "vehicles": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin", "gtfs": "https://windsor.mapstrat.com/current/google_transit.zip" }
+  ],
   "view": {
     "open": { "x": -3700, "z": -1500, "dist": 5200, "az": 20, "tilt": 30 },
     "openPhone": { "x": -3700, "z": -1500, "dist": 6800, "az": 20, "tilt": 32 }
