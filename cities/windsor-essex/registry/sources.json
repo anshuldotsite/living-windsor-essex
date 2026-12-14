@@ -166,5 +166,29 @@
   },
   "limitations": "Only Windsor has stations; nothing for the county outside the city.",
   "adapter": "cities/windsor-essex/adapters/env/aqhi.ts"
+ },
+ {
+  "provider": "Environment and Climate Change Canada",
+  "docs": "https://api.weather.gc.ca/",
+  "auth": "none",
+  "pricing": "free",
+  "observedLatency": null,
+  "license": "Environment and Climate Change Canada Data Servers End-use Licence: free, commercial use allowed, credit ECCC",
+  "class": "live",
+  "status": "integrated",
+  "id": "ec-alerts",
+  "name": "Weather warnings",
+  "category": "weather",
+  "endpoint": "https://api.weather.gc.ca/collections/weather-alerts/items",
+  "dataType": "GeoJSON, alert polygons per forecast region",
+  "coverage": "Forecast regions touching Windsor-Essex",
+  "rateLimit": "not published; polled every 5 min",
+  "updateFrequency": "as issued",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 67 alerts in Canada, none for the county that night"
+  },
+  "limitations": "Public forecast regions only, no marine warnings for Lake Erie.",
+  "adapter": "cities/windsor-essex/adapters/env/alerts.ts"
  }
 ]
