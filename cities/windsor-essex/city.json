@@ -6,6 +6,7 @@
   "region": "Windsor-Essex",
   "description": "A miniature Windsor-Essex that runs on the real city's data.",
   "tz": "America/Toronto",
+  "units": "metric",
   "center": { "lat": 42.3, "lon": -83 },
   "bounds": { "south": 41.67, "west": -83.16, "north": 42.40, "east": -82.42 },
   "air": { "lat": 42.28, "lon": -82.96, "nm": 40 },
