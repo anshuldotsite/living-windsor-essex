@@ -42,9 +42,9 @@ export default defineAdapter({
       const t = Date.parse(tr.poll ?? '') || now; if (now - t > 10 * 60e3) continue;
       const next = tr.times?.find((s) => Date.parse(s.estimated ?? '') > now);
       out.push({
-        id: `via-rail:${number(k)}`, kind: 'amtrak', source: 'via-rail', basis: 'observed', label: `VIA ${number(k)} to ${title(tr.to)}`,
+        id: `via-rail:${number(k)}`, kind: 'amtrak', source: 'via-rail', basis: 'observed', label: `VIA ${number(k)}`,
         lat: tr.lat, lon: tr.lng, heading: tr.direction, speed: tr.speed != null ? tr.speed * KMH : undefined, t, expires: now + 5 * 60e3,
-        props: { to: title(tr.to), stop: next ? `${next.station} at ${hm(Date.parse(next.estimated!))}, ${late(next.diffMin)}` : undefined, train: number(k), agency: 'VIA Rail', url: `https://reservia.viarail.ca/tsi/GetTrainStatus.aspx?l=en&TsiCCode=VIA&TsiTrainNumber=${number(k)}` },
+        props: { to: title(tr.to), stop: next ? `${next.station}, ${hm(Date.parse(next.estimated!))} (${late(next.diffMin)})` : undefined, status: 'IN_TRANSIT_TO', train: number(k), agency: 'VIA Rail', url: `https://reservia.viarail.ca/tsi/GetTrainStatus.aspx?l=en&TsiCCode=VIA&TsiTrainNumber=${number(k)}` },
       });
     }
     const dep = nextAtWindsor(all, now, true)[0], arr = nextAtWindsor(all, now, false)[0];
