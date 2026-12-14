@@ -70,5 +70,29 @@
   },
   "limitations": "The gauge is on the Detroit bank. Readings are provisional until NOAA verifies them.",
   "adapter": "cities/windsor-essex/adapters/water/river.ts"
+ },
+ {
+  "id": "border-cbp",
+  "name": "Border wait times into the U.S.",
+  "provider": "U.S. Customs and Border Protection",
+  "category": "roads",
+  "docs": "https://bwt.cbp.gov/",
+  "endpoint": "https://bwt.cbp.gov/api/bwtnew",
+  "dataType": "JSON, every U.S. land port",
+  "coverage": "Detroit–Windsor Tunnel, Ambassador Bridge and Gordie Howe Bridge",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 5 min",
+  "updateFrequency": "about hourly",
+  "observedLatency": null,
+  "license": "U.S. government work, public domain",
+  "class": "near-real-time",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200, 134 kB, 85 ports; all three Detroit crossings open, updated 8:00 pm EST"
+  },
+  "limitations": "U.S.-bound only. Markers sit on the Windsor side, since the U.S. plazas are off the map. Times are estimates posted by officers.",
+  "adapter": "cities/windsor-essex/adapters/roads/cbp.ts"
  }
 ]
