@@ -56,6 +56,101 @@
       "^Gordie Howe International Bridge$",
       "structure",
       9
+    ],
+    [
+      "^Caesars Windsor$",
+      "glass",
+      0
+    ],
+    [
+      "^Windsor City Hall$",
+      "modern",
+      0
+    ],
+    [
+      "^Art Gallery of Windsor$",
+      "modern",
+      0
+    ],
+    [
+      "^Ontario Superior Court of Justice$",
+      "civic",
+      0
+    ],
+    [
+      "^Our Lady of the Assumption Catholic Church$",
+      "brick",
+      0
+    ],
+    [
+      "^All Saints' Anglican Church$",
+      "stone",
+      0
+    ],
+    [
+      "^Dillon Hall$",
+      "stone",
+      0
+    ],
+    [
+      "^Lambton Tower$",
+      "concrete",
+      0
+    ],
+    [
+      "^Leddy Library$",
+      "concrete",
+      0
+    ],
+    [
+      "^Hiram Walkers$",
+      "brick",
+      0
+    ],
+    [
+      "^Walker Power Building$",
+      "brick",
+      0
+    ],
+    [
+      "^Walkerville Brewery$",
+      "brick",
+      0
+    ],
+    [
+      "^Capitol Theatre$",
+      "brick",
+      0
+    ],
+    [
+      "^School of Creative Arts - Armouries$",
+      "brick",
+      0
+    ],
+    [
+      "^Windsor Arena$",
+      "brick",
+      0
+    ],
+    [
+      "^The WFCU Centre$",
+      "modern",
+      0
+    ],
+    [
+      "^Colasanti's Tropical Gardens$",
+      "glass",
+      0
+    ],
+    [
+      "^Point Pelee National Park Visitor Centre$",
+      "wood",
+      0
+    ],
+    [
+      "^Bois Blanc Island Lighthouse$",
+      "stone",
+      3
     ]
   ]
 }
