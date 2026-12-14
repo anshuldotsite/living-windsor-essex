@@ -142,5 +142,29 @@
   },
   "limitations": "Levels are above each station's own datum, so they cannot be compared between creeks. Data are provisional. Some stations report level only.",
   "adapter": "cities/windsor-essex/adapters/water/creeks.ts"
+ },
+ {
+  "provider": "Environment and Climate Change Canada",
+  "docs": "https://api.weather.gc.ca/",
+  "auth": "none",
+  "pricing": "free",
+  "observedLatency": null,
+  "license": "Environment and Climate Change Canada Data Servers End-use Licence: free, commercial use allowed, credit ECCC",
+  "class": "live",
+  "status": "integrated",
+  "id": "aqhi-ec",
+  "name": "Air Quality Health Index",
+  "category": "environment",
+  "endpoint": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items",
+  "dataType": "GeoJSON, hourly index",
+  "coverage": "Windsor, Windsor Downtown and Windsor West",
+  "rateLimit": "not published; polled every 15 min",
+  "updateFrequency": "hourly",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 3 stations, AQHI 1.75 to 1.95 (low risk)"
+  },
+  "limitations": "Only Windsor has stations; nothing for the county outside the city.",
+  "adapter": "cities/windsor-essex/adapters/env/aqhi.ts"
  }
 ]
