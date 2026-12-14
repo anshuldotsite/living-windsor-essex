@@ -6,12 +6,12 @@ Border waits update at both bridges, the river and creeks rise with their gauges
 By [Anshul Karande](https://www.anshul.site). Built on [Living Boston](https://github.com/RealMithrandir/living-boston) by Philip Anderson,
 and part of [Living World](https://world.pja.fyi), a globe of places other people have built.
 
-![The Ambassador Bridge and the Windsor riverfront at dusk](../cities/windsor-essex/static/media/poster.jpg)
+![Caesars Windsor and the riverfront at dusk](../cities/windsor-essex/media/riverfront-dusk.jpg)
 
 | | |
 |---|---|
-| ![The Gordie Howe International Bridge](../cities/windsor-essex/media/gordie-howe.jpg) | ![Caesars Windsor and the riverfront at dusk](../cities/windsor-essex/media/riverfront-dusk.jpg) |
-| ![Downtown Windsor at night](../cities/windsor-essex/media/downtown-night.jpg) | |
+| ![The riverfront and downtown Windsor by day](../cities/windsor-essex/media/riverfront-day.jpg) | ![Downtown Windsor at night](../cities/windsor-essex/media/downtown-night.jpg) |
+| ![The Ambassador Bridge landing in Windsor by day](../cities/windsor-essex/media/ambassador-day.jpg) | ![Traffic on the Ambassador Bridge at night](../cities/windsor-essex/media/ambassador-night.jpg) |
 
 The map covers Windsor and Essex County, from Amherstburg to Point Pelee and Lakeshore. Nothing on the US side is modelled except the
 two bridges that reach it.
@@ -51,19 +51,6 @@ Most sources need no key. One free key adds more: put `ONTARIO_511_KEY=` in `.en
 
 To put it online, follow [docs/DEPLOY.md](../docs/DEPLOY.md): one small server with Docker, and Cloudflare in front.
 `tools/pack-city.sh` packs the built map for `deploy/push.sh` to send.
-
-### On Coolify
-
-The built map is published as a release (the file and tag named in `cities/windsor-essex/tiles.env`), and the
-image downloads it while building. In Coolify, add a public repository resource for this repo, branch `main`:
-
-- Build pack **Dockerfile**, port **8787**, and your domain.
-- Variables: `CITY=windsor-essex` and `FETCH_CITY=1` (tick "build variable" on both), `TRUST_PROXY=proxy`,
-  `PUBLIC_URL=https://your.domain`, and `ONTARIO_511_KEY` if you have one.
-- Persistent storage at `/app/data`, so history survives a redeploy.
-
-After a new `yarn bake`, run `tools/pack-city.sh`, attach the new file to a release with a matching tag
-(`city-<hash>`), update `CITY_URL` in `tiles.env`, and push.
 
 ## How it fits together
 
