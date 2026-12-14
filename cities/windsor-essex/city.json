@@ -28,14 +28,15 @@
     "openPhone": { "x": -3700, "z": -1500, "dist": 6800, "az": 20, "tilt": 32 }
   },
   "places": [
-    [
-      "Centre",
-      { "x": 0, "z": 0, "dist": 4500, "az": 20, "tilt": 36 }
-    ],
-    [
-      "Whole city",
-      { "x": 0, "z": 0, "dist": 80000, "az": 0, "tilt": 50 }
-    ]
+    ["Downtown Windsor", { "x": -3700, "z": -1500, "dist": 3200, "az": 20, "tilt": 34 }],
+    ["Ambassador Bridge", { "x": -6115, "z": -1378, "dist": 1800, "az": 60, "tilt": 22 }],
+    ["Gordie Howe Bridge", { "x": -8312, "z": 1111, "dist": 2200, "az": 60, "tilt": 22 }],
+    ["Windsor airport", { "x": 3655, "z": 2732, "dist": 4000, "az": 0, "tilt": 40 }],
+    ["Amherstburg", { "x": -8936, "z": 22050, "dist": 4000, "az": 20, "tilt": 34 }],
+    ["Leamington", { "x": 32940, "z": 27440, "dist": 5000, "az": 20, "tilt": 34 }],
+    ["Point Pelee", { "x": 40350, "z": 41500, "dist": 9000, "az": 0, "tilt": 45 }],
+    ["Pelee Island", { "x": 28800, "z": 58880, "dist": 14000, "az": 0, "tilt": 50 }],
+    ["Whole county", { "x": 8000, "z": 18000, "dist": 80000, "az": 0, "tilt": 50 }]
   ],
   "repo": "https://github.com/anshuldotsite/living-windsor-essex",
   "by": { "name": "Anshul Karande", "url": "https://www.anshul.site" },
