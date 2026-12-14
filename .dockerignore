@@ -7,6 +7,7 @@
 !cities
 !server
 !tests
+!tools
 !web
 web/public
 **/*.log

@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
-# Application only. The baked city (about 200 MB) is mounted at /app/web/public/city so it survives rebuilds.
+# Application only. The baked city (about 200 MB) is mounted at /app/web/public/city so it survives rebuilds,
+# or, with --build-arg FETCH_CITY=1, downloaded from CITY_URL in cities/<CITY>/tiles.env into the image (for hosts like Coolify).
 FROM node:22-slim AS build
-RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ curl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
@@ -16,6 +17,10 @@ COPY server server
 COPY tests tests
 COPY web web
 RUN npm run build && npm prune --omit=dev
+# after the build, so vite doesn't copy the tiles into dist as well
+ARG FETCH_CITY=
+COPY tools tools
+RUN mkdir -p web/public/city && if [ -n "$FETCH_CITY" ]; then sh tools/get-city.sh && rm -rf release; fi
 
 FROM node:22-slim
 WORKDIR /app
@@ -28,7 +33,8 @@ COPY --chown=node:node server server
 COPY --chown=node:node shared shared
 COPY --chown=node:node registry registry
 COPY --chown=node:node cities cities
-RUN mkdir -p data web/public/city && chown -R node:node data web
+COPY --from=build --chown=node:node /app/web/public/city web/public/city
+RUN mkdir -p data && chown node:node data
 USER node
 EXPOSE 8787
 STOPSIGNAL SIGTERM
