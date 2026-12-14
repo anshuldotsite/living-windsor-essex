@@ -5,7 +5,8 @@ import { readings } from '../../../../server/src/adapters/env/_readings.ts';
  * Waits to enter the U.S. at the three Windsor crossings, from CBP's border wait times. The U.S. plazas are in Detroit,
  * off the map, so each marker sits where the queue starts on the Windsor side.
  */
-const URL = 'https://bwt.cbp.gov/api/bwtnew';
+// CBP's network refuses data-centre addresses; CBP_URL can point at a relay instead (relay/cbp-worker.js)
+const URL = () => process.env.CBP_URL || 'https://bwt.cbp.gov/api/bwtnew';
 const CROSSINGS: Record<string, { label: string; lat: number; lon: number }> = {
   '380002': { label: 'Detroit–Windsor Tunnel', lat: 42.3175, lon: -83.0385 }, // Windsor portal
   '380001': { label: 'Ambassador Bridge', lat: 42.3088, lon: -83.0721 }, // on the Windsor approach, by the shore
@@ -34,7 +35,7 @@ export default defineAdapter({
   intervalMs: 5 * 60e3,
   staleAfterMs: 90 * 60e3,
   async poll(ctx) {
-    const ports = (await ctx.json<Port[]>(URL)).filter((p) => CROSSINGS[p.port_number]);
+    const ports = (await ctx.json<Port[]>(URL())).filter((p) => CROSSINGS[p.port_number]);
     if (!ports.length) throw new Error('no Detroit crossings in the CBP table');
     ctx.setEntities(ports.map((p) => {
       const c = CROSSINGS[p.port_number], pv = p.passenger_vehicle_lanes?.standard_lanes, cv = p.commercial_vehicle_lanes?.standard_lanes;
