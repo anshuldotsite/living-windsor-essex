@@ -118,5 +118,29 @@
   },
   "limitations": "Unofficial and undocumented, so it can change or stop without notice. Positions come about once a minute.",
   "adapter": "cities/windsor-essex/adapters/transit/via.ts"
+ },
+ {
+  "provider": "Environment and Climate Change Canada",
+  "docs": "https://api.weather.gc.ca/",
+  "auth": "none",
+  "pricing": "free",
+  "observedLatency": null,
+  "license": "Environment and Climate Change Canada Data Servers End-use Licence: free, commercial use allowed, credit ECCC",
+  "class": "live",
+  "status": "integrated",
+  "id": "creeks-ec",
+  "name": "Creek and river levels",
+  "category": "water",
+  "endpoint": "https://api.weather.gc.ca/collections/hydrometric-realtime/items",
+  "dataType": "GeoJSON, five-minute levels and flows",
+  "coverage": "Little River, Turkey Creek, Canard River and Ruscom River stations",
+  "rateLimit": "not published; polled every 10 min",
+  "updateFrequency": "5 minutes, sent in batches about hourly",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 4 stations, latest readings 30 to 90 min old"
+  },
+  "limitations": "Levels are above each station's own datum, so they cannot be compared between creeks. Data are provisional. Some stations report level only.",
+  "adapter": "cities/windsor-essex/adapters/water/creeks.ts"
  }
 ]
