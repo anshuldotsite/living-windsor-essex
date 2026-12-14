@@ -52,6 +52,9 @@ export default defineAdapter({
       id: 'via-rail:WDON', kind: 'station', source: 'via-rail', basis: 'observed', label: 'Windsor station (VIA Rail)', ...STATION, t: now,
       props: {
         names: ['VIA Rail'],
+        // for rules: the next train each way as numbers
+        leave: dep ? { train: dep[0], t: dep[1], late: dep[2].diffMin ?? 0 } : undefined,
+        arrive: arr ? { train: arr[0], t: arr[1], late: arr[2].diffMin ?? 0 } : undefined,
         info: {
           'Next to Toronto': dep ? `VIA ${dep[0]} at ${hm(dep[1])}, ${late(dep[2].diffMin)}` : 'None left today',
           'Next from Toronto': arr ? `VIA ${arr[0]} at ${hm(arr[1])}, ${late(arr[2].diffMin)}` : 'None left today',
