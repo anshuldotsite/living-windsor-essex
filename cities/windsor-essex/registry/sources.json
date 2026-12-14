@@ -94,5 +94,29 @@
   },
   "limitations": "U.S.-bound only. Markers sit on the Windsor side, since the U.S. plazas are off the map. Times are estimates posted by officers.",
   "adapter": "cities/windsor-essex/adapters/roads/cbp.ts"
+ },
+ {
+  "id": "via-rail",
+  "name": "VIA Rail trains and Windsor station",
+  "provider": "VIA Rail Canada",
+  "category": "transit",
+  "docs": "https://www.viarail.ca/en/plan/train-status",
+  "endpoint": "https://tsimobile.viarail.ca/data/allData.json",
+  "dataType": "JSON, every VIA train running today with position and station times",
+  "coverage": "Windsor–Toronto trains inside Essex County, and Windsor station",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 60 s",
+  "updateFrequency": "about a minute",
+  "observedLatency": null,
+  "license": "No published terms: this is the unpublished data behind VIA's public train status page. Ask VIA before going public.",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200, 351 kB, 65 trains; trains 75 and 79 to Windsor and 78 from Windsor reporting positions"
+  },
+  "limitations": "Unofficial and undocumented, so it can change or stop without notice. Positions come about once a minute.",
+  "adapter": "cities/windsor-essex/adapters/transit/via.ts"
  }
 ]
