@@ -46,5 +46,29 @@
   },
   "limitations": "Canada-bound only: CBSA leaves the U.S.-bound columns empty. Times are estimates posted by officers.",
   "adapter": "cities/windsor-essex/adapters/roads/border.ts"
+ },
+ {
+  "id": "river-detroit",
+  "name": "Detroit River level",
+  "provider": "NOAA CO-OPS",
+  "category": "water",
+  "docs": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+  "endpoint": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+  "dataType": "JSON, six-minute water levels",
+  "coverage": "Detroit River, Fort Wayne station 9044036",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; polled every 6 min",
+  "updateFrequency": "6 minutes",
+  "observedLatency": null,
+  "license": "U.S. government work, public domain",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-13",
+   "result": "HTTP 200; 0.66 m above low water datum at 00:12 UTC"
+  },
+  "limitations": "The gauge is on the Detroit bank. Readings are provisional until NOAA verifies them.",
+  "adapter": "cities/windsor-essex/adapters/water/river.ts"
  }
 ]
