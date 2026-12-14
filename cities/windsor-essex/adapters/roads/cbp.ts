@@ -5,7 +5,7 @@ import { readings } from '../../../../server/src/adapters/env/_readings.ts';
  * Waits to enter the U.S. at the three Windsor crossings, from CBP's border wait times. The U.S. plazas are in Detroit,
  * off the map, so each marker sits where the queue starts on the Windsor side.
  */
-// CBP's network refuses data-centre addresses; CBP_URL can point at a relay instead (relay/cbp-worker.js)
+// CBP's network refuses data-centre addresses (the live server gets 403); CBP_URL can point at a relay that serves the same JSON
 const URL = () => process.env.CBP_URL || 'https://bwt.cbp.gov/api/bwtnew';
 const CROSSINGS: Record<string, { label: string; lat: number; lon: number }> = {
   '380002': { label: 'Detroit–Windsor Tunnel', lat: 42.3175, lon: -83.0385 }, // Windsor portal
