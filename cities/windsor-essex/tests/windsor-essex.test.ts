@@ -64,6 +64,21 @@ describe('intelligence', () => {
     expect(o[0].text).toMatch(/^VIA 75 from Toronto is due in Windsor at \d\d:\d\d, 16 min late\.$/);
   });
 
+  it('notes a fast-rising creek, with a warning beside it as correlation', () => {
+    const creek: Entity = { id: 'creeks-ec:02GH011', kind: 'gauge', source: 'creeks-ec', basis: 'observed', label: 'Little River at Windsor', lat: 42.31, lon: -82.93, t: now, props: { readings: [{ name: 'Change', value: 0.3, unit: 'm an hour' }] } };
+    const quiet = run((s) => s.putEntity({ ...creek, id: 'q', props: { readings: [{ name: 'Change', value: 0.05, unit: 'm an hour' }] } }));
+    expect(quiet).toEqual([]);
+    const o = run((s) => { s.putEntity(creek); s.putEvent({ id: 'w', kind: 'weather-alert', source: 'ec-alerts', title: 'Rainfall warning', t: now, end: now + 6 * 3600e3, severity: 2, basis: 'estimated', props: { event: 'rainfall warning' } }); }).find((x) => x.id.startsWith('creek:'));
+    expect(o?.text).toBe('Little River at Windsor is rising 30 cm an hour, during a rainfall warning.');
+    expect(o?.certainty).toBe('correlation');
+  });
+
+  it('notes high-risk air and not low-risk air', () => {
+    const st = (id: string, aqhi: number): Entity => ({ id, kind: 'sensor', source: 'aqhi-ec', basis: 'observed', label: `Air quality, ${id}`, lat: 42.3, lon: -83, t: now, props: { aqhi, risk: aqhi >= 7 ? 'high' : 'low' } });
+    const o = run((s) => { s.putEntity(st('Windsor West', 8)); s.putEntity(st('Windsor Downtown', 3)); });
+    expect(o.map((x) => x.text)).toEqual(['Air quality is high risk in Windsor West: AQHI 8.']);
+  });
+
   it('calls out a heavy jet low over the county but not a routine one', () => {
     const plane = (id: string, type: string, typeName: string): Entity => ({ id, kind: 'aircraft', source: 'aircraft', basis: 'observed', label: id, lat: 42.28, lon: -82.9, alt: 900, t: now, props: { type, typeName } });
     const o = run((s) => { s.putEntity(plane('a', 'B748', 'Boeing 747-8')); s.putEntity(plane('b', 'A320', 'Airbus A320')); }).filter((x) => x.id.startsWith('heavy:'));
