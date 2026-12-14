@@ -7,9 +7,21 @@
   "description": "A living model of Windsor and Essex County, from the Detroit River to Point Pelee, run on real data.",
   "tz": "America/Toronto",
   "units": "metric",
-  "center": { "lat": 42.3, "lon": -83 },
-  "bounds": { "south": 41.67, "west": -83.16, "north": 42.40, "east": -82.42 },
-  "air": { "lat": 42.28, "lon": -82.96, "nm": 40 },
+  "center": {
+    "lat": 42.3,
+    "lon": -83
+  },
+  "bounds": {
+    "south": 41.67,
+    "west": -83.16,
+    "north": 42.4,
+    "east": -82.42
+  },
+  "air": {
+    "lat": 42.28,
+    "lon": -82.96,
+    "nm": 40
+  },
   "airport": {
     "icao": "CYQG",
     "iata": "YQG",
@@ -19,32 +31,151 @@
     "groundM": 190,
     "geoidM": 0,
     "runways": [
-      ["07", 42.27330017089844, -82.97059631347656, "25", 42.2849006652832, -82.94120025634766],
-      ["12", 42.27330017089844, -82.97059631347656, "30", 42.2672004699707, -82.95330047607422]
+      [
+        "07",
+        42.27330017089844,
+        -82.97059631347656,
+        "25",
+        42.2849006652832,
+        -82.94120025634766
+      ],
+      [
+        "12",
+        42.27330017089844,
+        -82.97059631347656,
+        "30",
+        42.2672004699707,
+        -82.95330047607422
+      ]
     ]
   },
   "transit": [
-    { "id": "windsor", "name": "Transit Windsor", "vehicles": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin", "gtfs": "https://windsor.mapstrat.com/current/google_transit.zip" }
+    {
+      "id": "windsor",
+      "name": "Transit Windsor",
+      "vehicles": "https://windsor.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+      "gtfs": "https://windsor.mapstrat.com/current/google_transit.zip"
+    }
   ],
   "view": {
-    "open": { "x": -3700, "z": -1500, "dist": 5200, "az": 20, "tilt": 30 },
-    "openPhone": { "x": -3700, "z": -1500, "dist": 6800, "az": 20, "tilt": 32 }
+    "open": {
+      "x": -3700,
+      "z": -1500,
+      "dist": 5200,
+      "az": 20,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": -3700,
+      "z": -1500,
+      "dist": 6800,
+      "az": 20,
+      "tilt": 32
+    }
   },
   "places": [
-    ["Downtown Windsor", { "x": -3700, "z": -1500, "dist": 3200, "az": 20, "tilt": 34 }],
-    ["Ambassador Bridge", { "x": -6115, "z": -1378, "dist": 1800, "az": 60, "tilt": 22 }],
-    ["Gordie Howe Bridge", { "x": -8312, "z": 1111, "dist": 2200, "az": 60, "tilt": 22 }],
-    ["Windsor airport", { "x": 3655, "z": 2732, "dist": 4000, "az": 0, "tilt": 40 }],
-    ["Amherstburg", { "x": -8936, "z": 22050, "dist": 4000, "az": 20, "tilt": 34 }],
-    ["Leamington", { "x": 32940, "z": 27440, "dist": 5000, "az": 20, "tilt": 34 }],
-    ["Point Pelee", { "x": 40350, "z": 41500, "dist": 9000, "az": 0, "tilt": 45 }],
-    ["Pelee Island", { "x": 28800, "z": 58880, "dist": 14000, "az": 0, "tilt": 50 }],
-    ["Whole county", { "x": 8000, "z": 18000, "dist": 80000, "az": 0, "tilt": 50 }]
+    [
+      "Downtown Windsor",
+      {
+        "x": -3700,
+        "z": -1500,
+        "dist": 3200,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Ambassador Bridge",
+      {
+        "x": -6115,
+        "z": -1378,
+        "dist": 1800,
+        "az": 60,
+        "tilt": 22
+      }
+    ],
+    [
+      "Gordie Howe Bridge",
+      {
+        "x": -8312,
+        "z": 1111,
+        "dist": 2200,
+        "az": 60,
+        "tilt": 22
+      }
+    ],
+    [
+      "Windsor airport",
+      {
+        "x": 3655,
+        "z": 2732,
+        "dist": 4000,
+        "az": 0,
+        "tilt": 40
+      }
+    ],
+    [
+      "Amherstburg",
+      {
+        "x": -8936,
+        "z": 22050,
+        "dist": 4000,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Leamington",
+      {
+        "x": 32940,
+        "z": 27440,
+        "dist": 5000,
+        "az": 20,
+        "tilt": 34
+      }
+    ],
+    [
+      "Point Pelee",
+      {
+        "x": 40350,
+        "z": 41500,
+        "dist": 9000,
+        "az": 0,
+        "tilt": 45
+      }
+    ],
+    [
+      "Pelee Island",
+      {
+        "x": 28800,
+        "z": 58880,
+        "dist": 14000,
+        "az": 0,
+        "tilt": 50
+      }
+    ],
+    [
+      "Whole county",
+      {
+        "x": 8000,
+        "z": 18000,
+        "dist": 80000,
+        "az": 0,
+        "tilt": 50
+      }
+    ]
   ],
   "repo": "https://github.com/anshuldotsite/living-windsor-essex",
-  "by": { "name": "Anshul Karande", "url": "https://www.anshul.site" },
+  "by": {
+    "name": "Anshul Karande",
+    "url": "https://www.anshul.site"
+  },
   "text": {
-    "layers": { "speed": "Road speeds & border waits", "commuter": "VIA Rail" },
-    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
+    "layers": {
+      "speed": "Road speeds & border waits",
+      "commuter": "VIA Rail"
+    },
+    "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions.",
+    "picture": "The Ambassador Bridge and the Windsor riverfront as a 3D miniature at dusk"
   }
 }
