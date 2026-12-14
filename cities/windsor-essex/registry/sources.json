@@ -13,7 +13,7 @@
   "rateLimit": "not published; polled every 15 s",
   "updateFrequency": "seconds",
   "observedLatency": null,
-  "license": "City of Windsor open data terms (not read in this test; read them before going public)",
+  "license": "Open Government Licence – The Corporation of the City of Windsor v1.0 (read 2026-12-14): commercial use allowed with attribution. It is named for the published GTFS schedule; the live vehicle feed is public but not listed in the open data catalogue, so confirm with the City that the same licence covers it. Credit: 'Contains information licensed under the Open Government Licence – The Corporation of the City of Windsor'.",
   "class": "live",
   "status": "integrated",
   "tested": {
@@ -37,7 +37,7 @@
   "rateLimit": "not published; polled every 5 min",
   "updateFrequency": "about hourly",
   "observedLatency": null,
-  "license": "Government of Canada website terms (not read in this test; read them before going public)",
+  "license": "Open Government Licence – Canada (read 2026-12-14): this exact CSV is the 'Current Border Wait Times' dataset on open.canada.ca. Commercial use allowed with attribution: 'Contains information licensed under the Open Government Licence – Canada'.",
   "class": "near-real-time",
   "status": "integrated",
   "tested": {
@@ -109,7 +109,7 @@
   "rateLimit": "not published; polled every 60 s",
   "updateFrequency": "about a minute",
   "observedLatency": null,
-  "license": "No published terms: this is the unpublished data behind VIA's public train status page. Ask VIA before going public.",
+  "license": "Not licensed (read 2026-12-14): the live train status comes from tsimobile.viarail.ca, a VIA site, whose Terms of Use allow the site only for travel enquiries and bookings and prohibit other and commercial use without VIA's authorization. Ask dev@viarail.ca before going public, or switch it off with DISABLE_ADAPTERS=^via-rail$. VIA's GTFS schedule (used for the drawn rail line) is separate and under the Open Government Licence – Canada v2.",
   "class": "live",
   "status": "integrated",
   "tested": {
@@ -199,7 +199,7 @@
   "pricing": "free",
   "rateLimit": "10 calls a minute",
   "observedLatency": null,
-  "license": "Ontario 511 developer terms: not read yet; read before going public",
+  "license": "Open Government Licence – Ontario, under the Ontario 511 Developer's Access Agreement (read 2026-12-14): commercial use allowed with attribution; pass on 511's 'as is' disclaimer; no use of the 511 logo implying endorsement. Credit: 'Contains information licensed under the Open Government Licence – Ontario', link to 511on.ca.",
   "status": "integrated",
   "class": "live",
   "id": "on511",
@@ -223,7 +223,7 @@
   "pricing": "free",
   "rateLimit": "10 calls a minute",
   "observedLatency": null,
-  "license": "Ontario 511 developer terms: not read yet; read before going public",
+  "license": "Same as on511: Open Government Licence – Ontario under the Developer's Access Agreement (read 2026-12-14). Camera stills are 511 data; credit Ontario 511 and link to 511on.ca.",
   "status": "integrated",
   "class": "live",
   "id": "on511-cameras",
@@ -258,7 +258,7 @@
    "at": "2026-12-13",
    "result": "HTTP 200; 258 upcoming events in 6 pages; venues by name and address, no coordinates"
   },
-  "license": "Website content; terms not read yet, read before going public. Titles, times and links only; descriptions are not copied.",
+  "license": "No licence offered (read 2026-12-14): visitwindsoressex.com/legal/ is a liability disclaimer only; it neither grants nor forbids reuse. robots.txt allows the REST API with a 10 s crawl delay. Only facts (title, time, venue) and links are shown. Ask TWEPI before commercial use.",
   "limitations": "Pins only for venues in the adapter's table (positions from OpenStreetMap); other venues are listed by name. Only what the tourism office lists.",
   "status": "integrated",
   "adapter": "cities/windsor-essex/adapters/culture/events.ts"
