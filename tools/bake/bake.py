@@ -133,9 +133,22 @@ def profile(g, br, cl=3):
     u = s / max(ll, 1e-6)
     arch = np.sin(u * math.pi) * min(3.8 if cl <= 2 else 2.2, max(0.8, ll * 0.04))
     return s, p, np.maximum(z + 0.6, z + arch)
+# bake.json "decks": a high bridge's road held `h` metres over the water between its towers `a` and `b` ([lat, lon]),
+# ramping to the ground over `ramp` metres beyond them, for every bridge road whose name matches `name`
+DECKS = []
+for d in BAKE.get('decks', []):
+    ax, an = fwd(np.array([d['a'][1]]), np.array([d['a'][0]])); bx, bn = fwd(np.array([d['b'][1]]), np.array([d['b'][0]]))
+    A, Bv = np.array([ax[0], an[0]]), np.array([bx[0], bn[0]]); span = float(np.linalg.norm(Bv - A))
+    DECKS.append((re.compile(d['name'], re.I), A, (Bv - A) / span, span, float(height(np.array([(A[0] + Bv[0]) / 2]), np.array([(A[1] + Bv[1]) / 2]))[0]), float(d['h']), float(d['ramp'])))
+def deck(name, p, z):
+    for rx, A, u, span, base, h, ramp in DECKS:
+        if not rx.search(name or ''): continue
+        t = (p - A) @ u; out = np.maximum(0, np.maximum(-t, t - span))
+        return np.maximum(z, base + h * np.clip(1 - out / ramp, 0, 1))
+    return z
 PROF = {}
 for i, r in enumerate(ROADS):
-    if r[4]: PROF[('r', i)] = list(profile(r[0], True, r[1]))
+    if r[4]: s_, p_, z_ = profile(r[0], True, r[1]); PROF[('r', i)] = [s_, p_, deck(r[8], p_, z_)]
 for i, r in enumerate(RAILS):
     if r[2]: PROF[('t', i)] = list(profile(r[0], True, 2))
 log('bridges', sum(1 for k in PROF if k[0] == 'r'), sum(1 for k in PROF if k[0] == 't'))
@@ -493,15 +506,15 @@ def building_tile(tx, ty):
     x0, n0 = tx * TILE, ty * TILE; ox, on = x0 + 500, n0 + 500; bx = box(x0, n0, x0 + TILE, n0 + TILE)
     B, M = BMesh(), BMesh(); names = {}; info = []; tall = []
     bld_geoms = []
-    def emit_mid(foot, z0, top, sty, r, tint=0):
+    def emit_mid(foot, z0, top, sty, r, tint=0, below=3):
         o = obb(foot)
         if o is None: return
         c, a, b, ar = o
-        if foot.area / max(ar, 1) > 0.72 or foot.area < 350: v, i = extrude(Polygon(c), z0, top, 3)
+        if foot.area / max(ar, 1) > 0.72 or foot.area < 350: v, i = extrude(Polygon(c), z0, top, below)
         else:
             s = foot.simplify(2.5)
             if not s.is_valid or s.geom_type != 'Polygon': s = Polygon(c)
-            v, i = extrude(Polygon(s.exterior), z0, top, 3)
+            v, i = extrude(Polygon(s.exterior), z0, top, below)
         M.add(v, z0, sty, r, i, top, ox, on, tint); tall.append((v, z0, sty, r, i, top, foot.area, tint))
     def rec(x_0, n_0, x_1, n_1, z0, top, name):
         k = 0
@@ -511,7 +524,7 @@ def building_tile(tx, ty):
     ks = BYT.get((tx, ty), [])
     for k in ks:
         hgt, fl, minh, rs, sub, cls, parts, name, _ = rows[k]; g = bg[k]; x, n = cent[k]
-        if BAREA[k] < 12: continue
+        if BAREA[k] < 12 and cls != 'bridge_part': continue
         bld_geoms.append(g)
         osm_h, osm_fl, osm_nm, osm_ty = None, None, '', ''
         if OTREE is not None:
@@ -538,15 +551,17 @@ def building_tile(tx, ty):
             elif BAREA[k] < 45: h = 3.4
             elif BAREA[k] < 240: h = 6.8 + rnd01(x, n) * 2.2
             else: h = 8.0
-        h = float(np.clip(h, 2.6, 120)); r = rnd01(x, n)
+        # min_height lifts a part off the ground (Overture's field), for decks, cables and skybridges
+        lift = float(minh) if minh and minh > 0 else 0.0
+        h = float(np.clip(h, lift + 0.5 if lift else 2.6, 400)); r = rnd01(x, n)
         lm = landmark(nm)
         for p in polys(g):
-            c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
+            c = shapely.get_coordinates(p); zg = float(height(c[:, 0], c[:, 1]).min()); z0 = zg + lift; area = p.area
             sty_name, tint = lm if lm else (style(hood, h, area, bcls, sub or '', r), 0)
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
-            rec(*p.bounds, z0, z0 + h, nm)
-            pitched = (sty in (0, 1, 3) and area < 500 and o[3] and area / o[3] > 0.58 and 4.0 < h < 14.5 and o[2] > 3.8 and tint == 0)
+            rec(*p.bounds, z0, zg + h, nm)
+            pitched = (not lift and sty in (0, 1, 3) and area < 500 and o[3] and area / o[3] > 0.58 and 4.0 < h < 14.5 and o[2] > 3.8 and tint == 0)
             if pitched:
                 rise = min(o[2] * .38, h * .38, 3.6) * (0.65 + r * .35); rise = min(rise, max(1.0, h - 2.6)); hip = 0.0 if r < .65 else min(.28, o[2] / o[1] * .38)
                 ps = p.simplify(0.6)
@@ -557,8 +572,8 @@ def building_tile(tx, ty):
             else:
                 ps = p.simplify(0.35)
                 if ps.geom_type != 'Polygon' or not ps.is_valid: ps = p
-                v, t = extrude(ps, z0, z0 + h); B.add(v, z0, sty, r, t, z0 + h, ox, on, tint)
-            emit_mid(p, z0, z0 + (h if sty else h * .9), sty, r, tint)
+                v, t = extrude(ps, z0, zg + h, 0.0 if lift else 4.0); B.add(v, z0, sty, r, t, zg + h, ox, on, tint)
+            emit_mid(p, z0, zg + (h if sty else h * .9), sty, r, tint, 0.0 if lift else 3)
 
     out = None
     if B.n:
