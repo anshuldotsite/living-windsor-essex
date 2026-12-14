@@ -45,7 +45,7 @@
   "by": { "name": "Anshul Karande", "url": "https://www.anshul.site" },
   "text": {
     "picture": "The Ambassador Bridge and the Windsor riverfront as a 3D miniature at dusk",
-    "layers": { "speed": "Road speeds & border waits", "commuter": "VIA Rail" },
+    "layers": { "speed": "Road speeds & border waits", "commuter": "VIA Rail", "buoys": "River & creek levels", "air-sensors": "Air quality & sensors" },
     "standing": "An independent experiment. Not affiliated with or endorsed by any data provider. Not for navigation, safety or travel decisions."
   }
 }
